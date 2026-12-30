@@ -1,7 +1,7 @@
 {
   "name": "@claude-code-kit/ui",
   "version": "0.4.0",
-  "description": "Terminal UI component library for claude-code-kit \u2014 Spinner, ProgressBar, Divider and more",
+  "description": "React terminal UI components for AI agent CLIs and developer tools: streaming chat, message history, prompts and keyboard-driven pickers",
   "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -64,6 +64,8 @@
     "tui",
     "react",
     "components",
+    "terminal-ui",
+    "chat-ui",
     "repl",
     "select",
     "spinner",

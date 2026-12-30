@@ -4,6 +4,8 @@
 
 # claude-code-kit
 
+**用 React 构建 AI Agent CLI 和开发者工具的终端 UI 组件库。**
+
 [![npm version](https://img.shields.io/npm/v/@claude-code-kit/ui.svg?style=flat-square&color=DA7756)](https://www.npmjs.com/package/@claude-code-kit/ui)
 [![npm downloads](https://img.shields.io/npm/dm/@claude-code-kit/ui.svg?style=flat-square)](https://www.npmjs.com/package/@claude-code-kit/ui)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE)
@@ -11,132 +13,80 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22+-339933.svg?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19.2.x-61DAFB.svg?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 
-**终端 UI 工具包 + 无头 Agent 框架，用于构建功能丰富的 CLI 应用程序。**
-**灵感来源于 Claude Code 的架构设计。**
-
-[快速开始](#快速开始) -- [包结构](#包结构) -- [组件](#组件) -- [Agent](#agent) -- [示例](#示例)
-
-<img src="./demo.gif" alt="claude-code-kit demo" width="600" />
+<img src="./demo.gif" alt="claude-code-kit 终端运行演示" width="600" />
 
 </div>
 
----
+用 30 多个 React 终端组件搭建流式聊天界面、可搜索的消息历史或键盘选择菜单。可以接入自己的 Agent 引擎、选用本项目的无头 Agent，也可以完全不接模型，只做终端界面（TUI）。
 
-使用熟悉的组件模型构建交互式 REPL、选择菜单、流式仪表盘和 LLM 驱动的编程助手 — React 组件、通过 Yoga 实现的 Flexbox 布局，以及带可插拔工具执行的无头 Agent 循环。
-
-## 特性
-
-- **React 组件模型** -- 像构建 Web UI 一样构建终端 UI。组件、Hooks、状态、副作用。
-- **Flexbox 布局** -- 纯 TypeScript Yoga 布局引擎，无需原生绑定。
-- **差量渲染** -- 差量终端输出，只重写发生变化的区域。
-- **丰富的组件库** -- REPL、Select、MultiSelect、PromptInput、Spinner、StreamingText、MessageList 等。
-- **无头 Agent 框架** -- 基于 AsyncGenerator 的 Agent 循环，多 Provider 支持（Anthropic、OpenAI、Ollama），分级权限模型。
-- **现成内置工具** -- `builtinTools` 提供 10 个可直接接入的工具：Bash、Read、Edit、Write、Glob、Grep、WebFetch、WebSearch、EnterWorktree、ExitWorktree。
-- **高级工具工厂** -- 额外提供 MCP、LSP、subagent、task、notebook 等更高阶能力。
-- **UI-Agent 桥接** -- `AgentREPL`、`useAgent`、`AgentProvider` 将 Agent 循环接入终端 UI。
-- **命令框架** -- 定义并注册斜杠命令，内置模糊匹配。
-- **流式优先** -- 专为实时数据设计：AI 响应、工具输出、日志追踪。
-- **跨平台** -- 支持 macOS、Linux 和 Windows 终端，兼容主流 ANSI 标准。
-
-## 当前状态
-
-- 五个 npm 包均已发布为 `0.4.0`。
-- 2026-10-03 的本地 `pnpm release:check` 通过，包含 34 个文件、719 项测试。
-- [远端 CI](https://github.com/Minnzen/claude-code-kit/actions/runs/37066911311) 的 Node 22.12、Node 24 和 Node 22.0 最低运行时检查全部通过。
-- 从 npm 安装的独立消费者检查在 Node 22.0.0 与 24.13.0 通过，覆盖 ESM/CJS/TSX、无头 mock agent、挂载终端输入输出，以及不安装 Agent 的 UI-only 场景。
-- 运行时要求为 Node.js 22+、React 19.2.x、react-reconciler 0.33.x；提供 ESM 与 CommonJS 入口。
-- 仓库开发工具要求 Node.js 22.12+。真实 provider 和用户终端验收仍需单独进行。
-- 维护中的标准示例有 3 个：`hello-world`、`agent-cli`、`alt-screen-dashboard`
-
-详见 [API 契约](./EXPORTS.md)、[路线图](./docs/roadmap.md) 和 [迁移与发布流程](./RELEASE.md)。`0.4.0` 包含这里描述的安全修复、生命周期契约与历史视口 API。下面的无头示例只接入只读工具，使用 Agent 默认权限。
-
-## API 状态
-
-### 支持的核心 API
-
-- `@claude-code-kit/shared`、`@claude-code-kit/ink-renderer`、核心 `@claude-code-kit/ui` 组件
-- Agent loop、Anthropic/OpenAI/Mock provider、permissions、sessions、compaction
-- `builtinTools` 里的 10 个现成工具
-
-### 仍在演进
-
-- `MCPClient` 与 MCP 动态工具发现
-- `createLspTool`、`createSubagentTool`、`createTaskTool`、`notebookEditTool`
-- `builtinTools` 之外的高级编排 API 在 `0.x` 期间仍可能调整
-
-## 包结构
-
-| 包名 | npm 状态 | 描述 |
-|------|---------|------|
-| `@claude-code-kit/shared` | 0.4.0 已发布 | Yoga 布局引擎（纯 TS 移植版）、文字测量、ANSI 工具 |
-| `@claude-code-kit/ink-renderer` | 0.4.0 已发布 | 终端渲染引擎 -- React reconciler、布局、差量输出、输入处理 |
-| `@claude-code-kit/ui` | 0.4.0 已发布 | UI 组件、commands、keybindings，以及可选的 agent bridge UI |
-| `@claude-code-kit/agent` | 0.4.0 已发布 | 无头 Agent 框架 -- providers、permissions、sessions、compaction、实验性 MCP |
-| `@claude-code-kit/tools` | 0.4.0 已发布 | 10 个现成工具 + 高级工具工厂 |
+[快速开始](#快速开始) · [组件参考](./docs/components.md) · [AI 接入指南](./docs/ai-guide.md) · [llms.txt](./llms.txt)
 
 ## 快速开始
 
 ### 仅使用 UI（终端组件）
 
-从 npm 安装：
+先运行一个本地回显聊天界面，不需要 API Key、模型 SDK 或 `@claude-code-kit/agent`。在空目录中使用 Node.js 22+：
 
 ```bash
-pnpm init --init-type module
-pnpm add @claude-code-kit/ui@0.4.0 @claude-code-kit/ink-renderer@0.4.0 react@19.2.4 react-reconciler@0.33.0
-pnpm add -D tsx@4.21.0
+npm init -y
+npm pkg set type=module
+npm install --save-exact @claude-code-kit/ui@0.4.0 @claude-code-kit/ink-renderer@0.4.0 react@19.2.4 react-reconciler@0.33.0
+npm install --save-dev --save-exact tsx@4.21.0
 ```
 
-这些命令安装 `0.4.0`。将下面示例保存为 `app.tsx` 后运行 `pnpm exec tsx app.tsx`。
-
-构建一个调用自己后端的 REPL：
+将下面的示例保存为 `app.tsx`：
 
 ```tsx
-import { render, Box } from "@claude-code-kit/ink-renderer";
+import { randomUUID } from "node:crypto";
+import React, { useState } from "react";
+import { render } from "@claude-code-kit/ink-renderer";
 import { REPL, type Message } from "@claude-code-kit/ui";
-import React, { useState, useCallback } from "react";
 
 function App() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = useCallback(async (text: string) => {
-    setMessages((prev) => [...prev, { id: Date.now().toString(), role: "user", content: text }]);
-    setIsLoading(true);
-    const response = `You wrote: ${text}`;
-    setMessages((prev) => [
-      ...prev,
-      { id: (Date.now() + 1).toString(), role: "assistant", content: response },
+  function onSubmit(text: string) {
+    setMessages((previous) => [
+      ...previous,
+      { id: randomUUID(), role: "user", content: text },
+      { id: randomUUID(), role: "assistant", content: `Echo: ${text}` },
     ]);
-    setIsLoading(false);
-  }, []);
+  }
 
-  return (
-    <Box padding={1} flexDirection="column" flexGrow={1}>
-      <REPL
-        messages={messages}
-        onSubmit={handleSubmit}
-        isLoading={isLoading}
-        commands={[
-          { name: "clear", description: "清空历史", onExecute: () => setMessages([]) },
-        ]}
-        placeholder="随便问点什么..."
-      />
-    </Box>
-  );
+  return <REPL messages={messages} onSubmit={onSubmit} />;
 }
 
 await render(<App />);
 ```
 
-### Agent
-
-从 npm 安装 agent 和 tools：
+在交互式终端中启动：
 
 ```bash
-pnpm add @claude-code-kit/agent@0.4.0 @claude-code-kit/tools@0.4.0 @anthropic-ai/sdk@0.82.0
+node --import tsx app.tsx
 ```
 
-接入无头 Agent 和工具：
+输入 `hello` 并按回车，应看到 `Echo: hello`。按 Ctrl+D 退出。
+
+### 接入自己的 Agent
+
+`REPL` 接收显示用的消息数组和 `onSubmit` 回调。把 `onSubmit` 中的回显换成对现有后端的调用：流式生成时用 `streamingContent` 显示已收到的部分，结束后把完整回复作为一条 assistant `Message` 加入 `messages`。模型调用和工具执行仍由你的后端负责。[接入指南](./docs/ai-guide.md)说明了流式输出、取消和权限处理。
+
+两个公开项目展示了这种用法：
+
+- [PiPilot CLI 0.9.2 的 npm 清单](https://registry.npmjs.org/@pipilot%2fcli/0.9.2) 将 UI、renderer 和 `anyclaude-sdk` 并列为依赖。
+- [ak-coder 0.1.8 的清单](https://github.com/Algiras/ak-coder/blob/4224ce1d7039bb696232ea45cff61315dcc4fd0c/apps/cli/package.json) 将这两个包列为构建依赖；[CLI 入口](https://github.com/Algiras/ak-coder/blob/4224ce1d7039bb696232ea45cff61315dcc4fd0c/apps/cli/src/index.ts) 导入渲染器，同时使用自己的 `AgentCore`。
+
+这两个清单中 UI 和 renderer 的版本范围都是 `^0.3.1`。新项目请使用上面快速开始中的 `0.4.0`。
+
+### 使用内置 Agent
+
+如果希望由工具包管理模型调用、工具和权限，可以选用无头 Agent。它不依赖 UI 或 React。在 ESM 项目中安装：
+
+```bash
+npm install --save-exact @claude-code-kit/agent@0.4.0 @claude-code-kit/tools@0.4.0 @anthropic-ai/sdk@0.82.0
+```
+
+先设置 `ANTHROPIC_API_KEY` 与账号可用的 `ANTHROPIC_MODEL`。下面的示例会调用真实模型，只接入只读工具：
 
 ```typescript
 import { Agent, AnthropicProvider } from "@claude-code-kit/agent";
@@ -146,32 +96,33 @@ const agent = new Agent({
   provider: new AnthropicProvider({ apiKey: process.env.ANTHROPIC_API_KEY }),
   model: process.env.ANTHROPIC_MODEL!,
   tools: [readTool, globTool, grepTool],
-  systemPrompt: "你是一个简洁的编程助手。",
 });
 
 const result = await agent.chat("src 目录下有哪些文件？");
 console.log(result);
 ```
 
-设置 `ANTHROPIC_API_KEY` 和账号可用的 `ANTHROPIC_MODEL`。Anthropic 需要可选 peer SDK `@anthropic-ai/sdk`；OpenAI 兼容 provider 需要 `openai`。`0.4.0` 的 `autoApproveReadOnly` 仅批准只读工具，写操作需显式回调或 allow list。
+Provider 使用可选的 peer SDK：Anthropic 需要 `@anthropic-ai/sdk`，OpenAI 兼容接口需要 `openai`。`0.4.0` 的 `autoApproveReadOnly` 不会批准写操作。要允许写操作，必须通过明确的权限回调或允许名单授权。
 
-用 `AgentREPL` 将 Agent 连接到终端 UI：
+要在交互式终端中使用这个 Agent，请装上快速开始中的 UI 依赖，将示例保存为 `.tsx` 文件，再把 `agent.chat` 和 `console.log` 两行替换为：
 
 ```tsx
+import React from "react";
 import { render } from "@claude-code-kit/ink-renderer";
 import { AgentREPL } from "@claude-code-kit/ui";
-import { Agent, AnthropicProvider, createPermissionHandler } from "@claude-code-kit/agent";
-import { readTool, globTool, grepTool, bashTool, editTool, writeTool } from "@claude-code-kit/tools";
 
-const agent = new Agent({
-  provider: new AnthropicProvider({ apiKey: process.env.ANTHROPIC_API_KEY }),
-  model: process.env.ANTHROPIC_MODEL!,
-  tools: [bashTool, readTool, editTool, writeTool, globTool, grepTool],
-  permissionHandler: createPermissionHandler({ autoApproveReadOnly: true }),
-});
-
-await render(<AgentREPL agent={agent} placeholder="问我关于代码库的任何问题..." />);
+await render(<AgentREPL agent={agent} placeholder="输入关于代码库的问题…" />);
 ```
+
+## 包结构
+
+| 包名 | npm 状态 | 描述 |
+|------|---------|------|
+| `@claude-code-kit/shared` | 0.4.0 已发布 | Yoga 布局引擎（纯 TS 移植版）、文字测量、ANSI 工具 |
+| `@claude-code-kit/ink-renderer` | 0.4.0 已发布 | 终端渲染引擎 -- React reconciler、布局、差量输出、输入处理 |
+| `@claude-code-kit/ui` | 0.4.0 已发布 | 30 多个 UI 组件、commands、keybindings，以及可选的 agent bridge UI |
+| `@claude-code-kit/agent` | 0.4.0 已发布 | 无头 Agent 框架 -- providers、permissions、sessions、compaction、实验性 MCP |
+| `@claude-code-kit/tools` | 0.4.0 已发布 | 10 个现成工具 + 高级工具工厂 |
 
 ## 组件
 
@@ -227,7 +178,7 @@ await render(<AgentREPL agent={agent} placeholder="问我关于代码库的任�
 
 | Provider | 后端 | 说明 |
 |----------|------|------|
-| `AnthropicProvider` | Claude (claude-3-5-sonnet 等) | 需要 `@anthropic-ai/sdk` |
+| `AnthropicProvider` | 账号可用的 Claude 模型 | 需要 `@anthropic-ai/sdk` |
 | `OpenAIProvider` | OpenAI、DeepSeek、Groq、SiliconFlow、Ollama | 接受 `baseURL` 以使用本地模型 |
 | `MockProvider` | 脚本化响应 | 测试和 demo 用途的一等公民 |
 
@@ -259,14 +210,16 @@ await render(<AgentREPL agent={agent} placeholder="问我关于代码库的任�
 
 ### 权限
 
+下面是两种不同的配置方式：
+
 ```typescript
 import { createPermissionHandler } from "@claude-code-kit/agent";
 
 // Read-only tools are approved; other tools are denied by default.
-const handler = createPermissionHandler({ autoApproveReadOnly: true });
+const readOnly = createPermissionHandler({ autoApproveReadOnly: true });
 
 // 始终允许指定工具
-const handler = createPermissionHandler({ alwaysAllow: ["Glob", "Grep", "Read"] });
+const allowListed = createPermissionHandler({ alwaysAllow: ["Glob", "Grep", "Read"] });
 ```
 
 ## 示例
@@ -280,6 +233,8 @@ const handler = createPermissionHandler({ alwaysAllow: ["Glob", "Grep", "Read"] 
 - UI 继承已有权限策略：只读自动批准，缺少批准时询问；明确拒绝不会被对话框覆盖
 - `AgentREPL` 处理全部 UI，包括流式输出、工具调用展示和权限对话框
 
+从仓库根目录执行 `pnpm install && pnpm build` 后：
+
 ```bash
 pnpm --filter agent-cli-example start
 ```
@@ -292,6 +247,44 @@ pnpm --filter agent-cli-example start
 
 终端备用缓冲区内的系统监控仪表盘，含轮询指标和实时图表。
 
+## 特性
+
+- **React 组件模型** -- 像构建 Web UI 一样构建终端 UI。组件、Hooks、状态、副作用。
+- **Flexbox 布局** -- 纯 TypeScript Yoga 布局引擎，无需原生绑定。
+- **差量渲染** -- 差量终端输出，只重写发生变化的区域。
+- **丰富的组件库** -- REPL、Select、MultiSelect、PromptInput、Spinner、StreamingText、MessageList 等。
+- **无头 Agent 框架** -- 基于 AsyncGenerator 的 Agent 循环，多 Provider 支持（Anthropic、OpenAI、Ollama），分级权限模型。
+- **现成内置工具** -- `builtinTools` 提供 10 个可直接接入的工具：Bash、Read、Edit、Write、Glob、Grep、WebFetch、WebSearch、EnterWorktree、ExitWorktree。
+- **高级工具工厂** -- 额外提供 MCP、LSP、subagent、task、notebook 等更高阶能力。
+- **UI-Agent 桥接** -- `AgentREPL`、`useAgent`、`AgentProvider` 将 Agent 循环接入终端 UI。
+- **命令框架** -- 定义并注册斜杠命令，内置模糊匹配。
+- **流式优先** -- 专为实时数据设计：AI 响应、工具输出、日志追踪。
+
+## 当前状态
+
+- 五个 npm 包均已发布为 `0.4.0`。
+- 2026-10-03 的本地 `pnpm release:check` 通过，包含 34 个文件、719 项测试。
+- [远端 CI](https://github.com/Minnzen/claude-code-kit/actions/runs/37066911311) 的 Node 22.12、Node 24 和 Node 22.0 最低运行时检查全部通过。
+- 从 npm 安装的独立消费者检查在 Node 22.0.0 与 24.13.0 通过，覆盖 ESM/CJS/TSX、无头 mock agent、挂载终端输入输出，以及不安装 Agent 的 UI-only 场景。
+- 运行时要求为 Node.js 22+、React 19.2.x、react-reconciler 0.33.x；提供 ESM 与 CommonJS 入口。
+- 仓库开发工具要求 Node.js 22.12+。真实 provider 和用户终端验收仍需单独进行。
+- 维护中的标准示例有 3 个：`hello-world`、`agent-cli`、`alt-screen-dashboard`
+
+详见 [API 契约](./EXPORTS.md)、[路线图](./docs/roadmap.md) 和 [迁移与发布流程](./RELEASE.md)。`0.4.0` 包含这里描述的安全修复、生命周期契约与历史视口 API。
+
+## API 状态
+
+### 支持的核心 API
+
+- `@claude-code-kit/shared`、`@claude-code-kit/ink-renderer`、核心 `@claude-code-kit/ui` 组件
+- Agent loop、Anthropic/OpenAI/Mock provider、permissions、sessions、compaction
+- `builtinTools` 里的 10 个现成工具
+
+### 仍在演进
+
+- `MCPClient` 与 MCP 动态工具发现
+- `createLspTool`、`createSubagentTool`、`createTaskTool`、`notebookEditTool`
+- `builtinTools` 之外的高级编排 API 在 `0.x` 期间仍可能调整
 
 ## 开发
 
