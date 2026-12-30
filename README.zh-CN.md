@@ -229,7 +229,7 @@ const allowListed = createPermissionHandler({ alwaysAllow: ["Glob", "Grep", "Rea
 带认证、工具与权限对话框的迷你编程助手，是工具包的全栈 demo。
 
 - 自动检测 API Key：Anthropic、OpenAI、DeepSeek、Groq、SiliconFlow、Ollama
-- 没有 Key 时自动切换到逼真的 mock 演示模式
+- 没有可用凭据时，可在认证界面选择免 Key 的 mock 演示模式
 - UI 继承已有权限策略：只读自动批准，缺少批准时询问；明确拒绝不会被对话框覆盖
 - `AgentREPL` 处理全部 UI，包括流式输出、工具调用展示和权限对话框
 
