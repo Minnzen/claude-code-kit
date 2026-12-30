@@ -1,0 +1,23 @@
+# claude-code-kit
+
+> React terminal UI components and a renderer for building TypeScript CLIs. Bring your own engine or add the optional headless agent. This index is for applications consuming the published 0.4.0 packages.
+
+Runtime: Node.js 22+; the UI uses React 19.2.x and react-reconciler 0.33.x. The headless agent does not require React. Prefer public package-root imports; the API contract lists the supported subpaths. Use the installed version’s declarations before generating calls.
+
+## Start here
+
+- [AI integration guide](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/docs/ai-guide.md): Choose UI-only vs. agent; run keyless examples for streaming, cancellation, tool calls and permission prompts.
+- [Public API contract](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/EXPORTS.md): Supported exports, optional/evolving bridges, and removed or private APIs.
+
+## Task references
+
+- [Component reference](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/docs/components.md): REPL props, display messages, streaming, input, selection and history.
+- [Design components](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/docs/design-system.md): Themes, dialogs, tabs, pickers and layout helpers.
+- [Renderer](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/packages/ink-renderer/README.md): Install the tested React peer pairing and render a terminal tree.
+- [Headless agent](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/packages/agent/README.md): Providers, tool policy, run lifecycle, sessions and compaction.
+- [Tools](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/packages/tools/README.md): Built-in tools vs. opt-in factories and required integrations.
+
+## Optional
+
+- [Migration and release notes](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/RELEASE.md): Check before adapting snippets written for another version.
+- [Maintainer instructions](https://raw.githubusercontent.com/Minnzen/claude-code-kit/main/AGENTS.md): For contributing to the toolkit, not for installing it in another project.
