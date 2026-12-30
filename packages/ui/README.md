@@ -1,8 +1,8 @@
 # @claude-code-kit/ui
 
-30+ terminal UI components inspired by Claude Code — REPL, Select, PromptInput, Spinner, MessageList, keybindings, commands, and optional agent bridge UI.
+30+ React terminal UI components for streaming chat, AI agent CLIs and developer tools. Build a keyboard-driven TUI with `REPL`, `MessageList`, `PromptInput`, and `Select`. The core UI works without an agent package or API key.
 
-Part of [claude-code-kit](https://github.com/Minnzen/claude-code-kit).
+[Run a local echo chat](https://github.com/Minnzen/claude-code-kit#quick-start) · [Bring your own agent](https://github.com/Minnzen/claude-code-kit/blob/main/docs/ai-guide.md) · [AI docs index](https://github.com/Minnzen/claude-code-kit/blob/main/llms.txt)
 
 ## Installation
 
